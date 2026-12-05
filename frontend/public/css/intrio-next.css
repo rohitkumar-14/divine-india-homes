@@ -1,0 +1,27 @@
+/* Minimal helper styles for modal previews & Drive images inside Intrio theme */
+.intrio-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 10, 7, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.intrio-form-control {
+  width: 100%;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid rgba(52, 31, 22, 0.2);
+  color: #341F16;
+  font-size: 15px;
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.intrio-form-control:focus {
+  border-color: var(--primary-color);
+}

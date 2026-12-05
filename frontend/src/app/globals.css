@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --primary-color: #805231;
+  --primary-color-rgb: 128, 82, 49;
+  --bg-default: #F0EBE5;
+  --bg-light: #f7f5f3;
+  --bg-dark-1: #34241C;
+  --bg-dark-2: #433027;
+  --bg-dark-3: #524036;
+  --heading-color: #341F16;
+  --body-color: rgba(52, 31, 22, 0.78);
+  --body-color-dark: rgba(255, 255, 255, 0.82);
+  --border-subtle: rgba(52, 31, 22, 0.14);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-linen: #F0EBE5;
+  --color-cream: #f7f5f3;
+  --color-bronze: #805231;
+  --color-espresso: #34241C;
+  --color-espresso-2: #433027;
+  --color-espresso-3: #524036;
+  --color-ink: #341F16;
+}
+
+html {
+  background-color: var(--bg-default);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-default);
+  color: var(--body-color);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+.intrio-heading {
+  color: var(--heading-color);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.intrio-heading-dark {
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.intrio-subtitle {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--primary-color);
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.intrio-subtitle-dark {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+/* Intrio sharp button with subtle fill-slide feel */
+.btn-intrio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 30px;
+  border-radius: 0px;
+  border: 1px solid var(--primary-color);
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-intrio:hover {
+  background-color: var(--bg-dark-1);
+  border-color: var(--bg-dark-1);
+  color: #ffffff;
+}
+
+.btn-intrio-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--heading-color);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 30px;
+  border-radius: 0px;
+  border: 1px solid rgba(52, 31, 22, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-intrio-outline:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-intrio-light {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 30px;
+  border-radius: 0px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  transition: all 0.3s ease;
+}
+
+.btn-intrio-light:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.intrio-blur-tag {
+  background: rgba(20, 14, 10, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+}
+
+.intrio-gradient-bottom {
+  background: linear-gradient(180deg, rgba(20, 14, 10, 0) 35%, rgba(20, 14, 10, 0.85) 100%);
+}
+
+.intrio-gradient-top {
+  background: linear-gradient(180deg, rgba(20, 14, 10, 0.78) 0%, rgba(20, 14, 10, 0.15) 55%, rgba(20, 14, 10, 0.5) 100%);
+}
+
+.container-intrio {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-intrio {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Smooth reveal animation */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
