@@ -14,15 +14,28 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default async function ServicesPage() {
+interface ServicesPageProps {
+  searchParams?: Promise<{ service?: string }>;
+}
+
+export default async function ServicesPage({ searchParams }: ServicesPageProps) {
   const { siteContent, services } = await getSiteBundle();
+  const resolvedParams = searchParams ? await searchParams : {};
+  const selectedSlug = resolvedParams?.service?.trim();
+  const selectedService = selectedSlug
+    ? services.find((s) => s.slug === selectedSlug)
+    : undefined;
 
   return (
     <>
       <SubpageHero
-        title="Services"
+        title={selectedService ? selectedService.title : "Services"}
         subtitle="We create inspiring interiors under Softair and govern construction builds with disciplined Project Management Consultancy (PMC)."
-        breadcrumb="Services"
+        breadcrumbs={
+          selectedService
+            ? [{ label: "Services", href: "/services" }, { label: selectedService.title }]
+            : [{ label: "Services" }]
+        }
         imageUrl={siteContent.videoSection.thumbnailUrl || "/images/background/2.webp"}
       />
 

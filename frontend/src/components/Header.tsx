@@ -81,7 +81,11 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
                       </Link>
                     </li>
                     <li>
-                      <Link className="menu-item" href="/#about" onClick={closeMobileMenu}>
+                      <Link
+                        className={`menu-item ${pathname === "/about" ? "active" : ""}`}
+                        href="/about"
+                        onClick={closeMobileMenu}
+                      >
                         About Us
                       </Link>
                     </li>
@@ -111,7 +115,11 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
                           {services.map((srv) => (
                             <li key={srv._id}>
                               <Link
-                                href={srv.slug ? `/services#${srv.slug}` : "/services"}
+                                href={
+                                  srv.slug
+                                    ? `/services?service=${encodeURIComponent(srv.slug)}#${srv.slug}`
+                                    : "/services"
+                                }
                                 onClick={closeMobileMenu}
                               >
                                 {srv.title}
@@ -278,7 +286,14 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
           <ul className="ul-check">
             {services.slice(0, 6).map((srv) => (
               <li key={srv._id}>
-                <Link href="/services" onClick={closeExtra}>
+                <Link
+                  href={
+                    srv.slug
+                      ? `/services?service=${encodeURIComponent(srv.slug)}#${srv.slug}`
+                      : "/services"
+                  }
+                  onClick={closeExtra}
+                >
                   {srv.title}
                 </Link>
               </li>

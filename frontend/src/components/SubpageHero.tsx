@@ -1,14 +1,33 @@
 import Link from "next/link";
 import DriveImage from "./DriveImage";
 
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 interface SubpageHeroProps {
   title: string;
   subtitle: string;
-  breadcrumb: string;
+  breadcrumb?: string;
+  breadcrumbs?: BreadcrumbItem[];
   imageUrl: string;
 }
 
-export default function SubpageHero({ title, subtitle, breadcrumb, imageUrl }: SubpageHeroProps) {
+export default function SubpageHero({
+  title,
+  subtitle,
+  breadcrumb,
+  breadcrumbs,
+  imageUrl,
+}: SubpageHeroProps) {
+  const trail: BreadcrumbItem[] =
+    breadcrumbs && breadcrumbs.length > 0
+      ? breadcrumbs
+      : breadcrumb
+      ? [{ label: breadcrumb }]
+      : [];
+
   return (
     <section className="bg-dark text-light relative jarallax">
       <DriveImage
@@ -29,7 +48,14 @@ export default function SubpageHero({ title, subtitle, breadcrumb, imageUrl }: S
               <li>
                 <Link href="/">Home</Link>
               </li>
-              <li className="active">{breadcrumb}</li>
+              {trail.map((item, idx) => {
+                const isLast = idx === trail.length - 1;
+                return (
+                  <li key={`${item.label}-${idx}`} className={isLast ? "active" : undefined}>
+                    {item.href && !isLast ? <Link href={item.href}>{item.label}</Link> : item.label}
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div className="col-md-4">
