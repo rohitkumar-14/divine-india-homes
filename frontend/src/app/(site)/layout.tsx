@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Script from "next/script";
 import { getSiteBundle } from "@/lib/api";
 import Header from "@/components/Header";
@@ -39,7 +39,9 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
       <Script src="/js/vendors.js" strategy="afterInteractive" />
       <Script src="/js/swiper.js" strategy="afterInteractive" />
-      <IntrioRuntime />
+      <Suspense fallback={null}>
+        <IntrioRuntime />
+      </Suspense>
     </>
   );
 }

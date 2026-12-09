@@ -27,7 +27,6 @@
 
 html {
   background-color: var(--bg-default);
-  scroll-behavior: smooth;
 }
 
 body {

@@ -117,7 +117,7 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
                               <Link
                                 href={
                                   srv.slug
-                                    ? `/services?service=${encodeURIComponent(srv.slug)}#${srv.slug}`
+                                    ? `/services?service=${encodeURIComponent(srv.slug)}`
                                     : "/services"
                                 }
                                 onClick={closeMobileMenu}
@@ -289,7 +289,7 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
                 <Link
                   href={
                     srv.slug
-                      ? `/services?service=${encodeURIComponent(srv.slug)}#${srv.slug}`
+                      ? `/services?service=${encodeURIComponent(srv.slug)}`
                       : "/services"
                   }
                   onClick={closeExtra}

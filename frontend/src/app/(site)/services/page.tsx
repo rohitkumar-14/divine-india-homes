@@ -25,6 +25,9 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
   const selectedService = selectedSlug
     ? services.find((s) => s.slug === selectedSlug)
     : undefined;
+  const orderedServices = selectedService
+    ? [selectedService, ...services.filter((s) => s._id !== selectedService._id)]
+    : services;
 
   return (
     <>
@@ -42,7 +45,7 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
       {/* Intrio services-style-2 alternating rows */}
       <section>
         <div className="container">
-          {services.map((service, idx) => {
+          {orderedServices.map((service, idx) => {
             const isEven = idx % 2 === 1;
             const targetHref =
               service.division === "PMC"

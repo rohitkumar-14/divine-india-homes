@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 declare global {
   interface Window {
@@ -22,6 +22,8 @@ declare global {
 
 export default function IntrioRuntime() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const searchKey = searchParams?.toString() ?? "";
 
   useEffect(() => {
     let cancelled = false;
@@ -36,6 +38,12 @@ export default function IntrioRuntime() {
     let vCount = false;
 
     const cleanupFns: (() => void)[] = [];
+
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
 
     const initIntrio = () => {
       if (cancelled) return;
@@ -339,6 +347,9 @@ export default function IntrioRuntime() {
       if (window.Lenis) {
         try {
           lenisInstance = new window.Lenis();
+          if (!window.location.hash && lenisInstance?.scrollTo) {
+            lenisInstance.scrollTo(0, { immediate: true });
+          }
           const raf = (time: number) => {
             lenisInstance?.raf(time);
             rafId = requestAnimationFrame(raf);
@@ -388,7 +399,7 @@ export default function IntrioRuntime() {
       }
       for (const fn of cleanupFns) fn();
     };
-  }, [pathname]);
+  }, [pathname, searchKey]);
 
   return null;
 }
