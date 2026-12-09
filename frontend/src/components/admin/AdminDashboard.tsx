@@ -458,6 +458,7 @@ function HomeBrandEditor({
           label="Logo Image URL (Optional — Leave blank for DIH Monogram)"
           value={form.brand.logoUrl}
           onChange={(v) => setForm({ ...form, brand: { ...form.brand, logoUrl: v } })}
+          recommendedSize="336 × 73 px (Transparent PNG / WebP)"
         />
       </SectionBox>
 
@@ -529,6 +530,7 @@ function HomeBrandEditor({
                   next[i] = { ...next[i], imageUrl: v };
                   setForm({ ...form, hero: { ...form.hero, slides: next } });
                 }}
+                recommendedSize="1920 × 1080 px (or 2000 × 1121 px, 16:9 widescreen)"
               />
               <Field
                 label="Caption"
@@ -565,6 +567,7 @@ function HomeBrandEditor({
           label="About Portrait Image"
           value={form.about.imageUrl}
           onChange={(v) => setForm({ ...form, about: { ...form.about, imageUrl: v } })}
+          recommendedSize="1000 × 1000 px (1:1 square)"
         />
       </SectionBox>
 
@@ -602,6 +605,7 @@ function HomeBrandEditor({
                   softairHighlight: { ...form.softairHighlight, imageUrl: v },
                 })
               }
+              recommendedSize="1000 × 563 px (or 1280 × 720 px, 16:9 landscape)"
             />
           </div>
 
@@ -636,6 +640,7 @@ function HomeBrandEditor({
                   pmcHighlight: { ...form.pmcHighlight, imageUrl: v },
                 })
               }
+              recommendedSize="1000 × 563 px (or 1280 × 720 px, 16:9 landscape)"
             />
           </div>
         </div>
@@ -692,6 +697,7 @@ function HomeBrandEditor({
           onChange={(v) =>
             setForm({ ...form, videoSection: { ...form.videoSection, thumbnailUrl: v } })
           }
+          recommendedSize="1920 × 800 px (Wide banner, also used on subpage headers)"
         />
       </SectionBox>
 
@@ -794,6 +800,7 @@ function PagesEditor({
           label="Interior Page Banner Image"
           value={interiorPage.heroImageUrl}
           onChange={(v) => setInteriorPage({ ...interiorPage, heroImageUrl: v })}
+          recommendedSize="1920 × 800 px (Wide banner)"
         />
         <Field
           label="Softair Section Title"
@@ -809,6 +816,7 @@ function PagesEditor({
           label="Softair Section Image"
           value={interiorPage.softairImageUrl}
           onChange={(v) => setInteriorPage({ ...interiorPage, softairImageUrl: v })}
+          recommendedSize="1000 × 563 px (or 1280 × 720 px, 16:9 landscape)"
         />
         <Field
           label="Interior About Heading"
@@ -824,6 +832,7 @@ function PagesEditor({
           label="Interior About Image"
           value={interiorPage.aboutImageUrl}
           onChange={(v) => setInteriorPage({ ...interiorPage, aboutImageUrl: v })}
+          recommendedSize="1000 × 1000 px (1:1 square)"
         />
       </SectionBox>
 
@@ -844,6 +853,7 @@ function PagesEditor({
           label="PMC Page Banner Image"
           value={pmcPage.heroImageUrl}
           onChange={(v) => setPmcPage({ ...pmcPage, heroImageUrl: v })}
+          recommendedSize="1920 × 800 px (Wide banner)"
         />
         <Field
           label="PMC Overview Title"
@@ -859,6 +869,7 @@ function PagesEditor({
           label="PMC Overview Image"
           value={pmcPage.overviewImageUrl}
           onChange={(v) => setPmcPage({ ...pmcPage, overviewImageUrl: v })}
+          recommendedSize="1000 × 563 px (or 1280 × 720 px, 16:9 landscape)"
         />
       </SectionBox>
     </form>
@@ -950,7 +961,12 @@ function ServicesManager({
           onChange={setHighlightsStr}
           placeholder="Space Planning, BOQ Audit, 3D Visualization"
         />
-        <DriveImageInput label="Service Cover Image (Google Drive Link) *" value={imageUrl} onChange={setImageUrl} />
+        <DriveImageInput
+          label="Service Cover Image (Google Drive Link) *"
+          value={imageUrl}
+          onChange={setImageUrl}
+          recommendedSize="1000 × 1350 px (Portrait 3:4 for Home carousel & Services page)"
+        />
         <button type="submit" className="btn-intrio !py-2.5 !px-6 cursor-pointer">
           <Plus className="w-4 h-4" />
           Add Service
@@ -1073,7 +1089,12 @@ function ProjectsManager({
           <Field label="Tags (comma separated)" value={tagsStr} onChange={setTagsStr} placeholder="Villa, Softair, Turnkey" />
         </div>
         <TextAreaField label="Project Description" value={description} onChange={setDescription} />
-        <DriveImageInput label="Cover Image (Google Drive Link) *" value={coverImageUrl} onChange={setCoverImageUrl} />
+        <DriveImageInput
+          label="Cover Image (Google Drive Link) *"
+          value={coverImageUrl}
+          onChange={setCoverImageUrl}
+          recommendedSize="1000 × 563 px (or 1200 × 675 px, 16:9 landscape)"
+        />
         <label className="flex items-center gap-2 text-sm cursor-pointer">
           <input
             type="checkbox"
@@ -1190,7 +1211,16 @@ function GalleryManager({
           <Field label="Category Tag" value={category} onChange={setCategory} placeholder="3D Render / Site Audit" />
         </div>
         <Field label="Caption" value={caption} onChange={setCaption} />
-        <DriveImageInput label="Image (Google Drive Link) *" value={imageUrl} onChange={setImageUrl} />
+        <DriveImageInput
+          label="Image (Google Drive Link) *"
+          value={imageUrl}
+          onChange={setImageUrl}
+          recommendedSize={
+            section === "interior-3d"
+              ? "2000 × 1271 px (or 1600 × 1000 px, Landscape)"
+              : "1000 × 563 px (or 1280 × 720 px, 16:9 Landscape)"
+          }
+        />
         <button type="submit" className="btn-intrio !py-2.5 !px-6 cursor-pointer">
           <Plus className="w-4 h-4" />
           Add Visual Shot
@@ -1304,7 +1334,12 @@ function TeamManager({
           <Field label="Experience" value={experience} onChange={setExperience} placeholder="12+ Years" />
         </div>
         <TextAreaField label="Bio" value={bio} onChange={setBio} />
-        <DriveImageInput label="Portrait Photo (Google Drive Link) *" value={imageUrl} onChange={setImageUrl} />
+        <DriveImageInput
+          label="Portrait Photo (Google Drive Link) *"
+          value={imageUrl}
+          onChange={setImageUrl}
+          recommendedSize="500 × 500 px (or 700 × 700 px, 1:1 square)"
+        />
         <button type="submit" className="btn-intrio !py-2.5 !px-6 cursor-pointer">
           <Plus className="w-4 h-4" />
           Add Team Member

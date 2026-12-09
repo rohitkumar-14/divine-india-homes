@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ProjectItem, ServiceItem, SiteContent } from "@/lib/types";
@@ -12,8 +13,11 @@ interface HeaderProps {
   projects: ProjectItem[];
 }
 
+type DropdownKey = "services" | "interior" | "pmc" | null;
+
 export default function Header({ siteContent, services, projects }: HeaderProps) {
   const pathname = usePathname();
+  const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const { brand, contact } = siteContent;
   const logoSrc = getPrimaryDriveImageUrl(brand.logoUrl, 360) || "/images/logo-white.webp";
   const ctaText = siteContent.hero.ctaText || "Free Consultation";
@@ -22,6 +26,23 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
     if (typeof window !== "undefined") {
       document.getElementById("extra-wrap")?.classList.remove("open");
     }
+  };
+
+  const closeMobileMenu = () => {
+    setOpenDropdown(null);
+    if (typeof window !== "undefined") {
+      const header = document.querySelector("header");
+      const menuBtn = document.getElementById("menu-btn");
+      if (header?.classList.contains("menu-open")) {
+        header.classList.remove("menu-open");
+        (header as HTMLElement).style.height = "auto";
+        menuBtn?.classList.remove("menu-open");
+      }
+    }
+  };
+
+  const toggleMobileDropdown = (key: Exclude<DropdownKey, null>) => {
+    setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
   return (
@@ -51,62 +72,117 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
                   {/* mainmenu begin */}
                   <ul id="mainmenu">
                     <li>
-                      <Link className={`menu-item ${pathname === "/" ? "active" : ""}`} href="/">
+                      <Link
+                        className={`menu-item ${pathname === "/" ? "active" : ""}`}
+                        href="/"
+                        onClick={closeMobileMenu}
+                      >
                         Home
                       </Link>
                     </li>
                     <li>
+                      <Link className="menu-item" href="/#about" onClick={closeMobileMenu}>
+                        About Us
+                      </Link>
+                    </li>
+                    <li className={`has-child ${openDropdown === "services" ? "submenu-open" : ""}`}>
                       <Link
                         className={`menu-item ${pathname === "/services" ? "active" : ""}`}
                         href="/services"
+                        onClick={closeMobileMenu}
                       >
                         Services
                       </Link>
+                      <span
+                        className={`mobile-submenu-toggle ${openDropdown === "services" ? "active" : ""}`}
+                        onClick={() => toggleMobileDropdown("services")}
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Toggle Services submenu"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            toggleMobileDropdown("services");
+                          }
+                        }}
+                      />
+                      {services.length > 0 && (
+                        <ul>
+                          {services.map((srv) => (
+                            <li key={srv._id}>
+                              <Link
+                                href={srv.slug ? `/services#${srv.slug}` : "/services"}
+                                onClick={closeMobileMenu}
+                              >
+                                {srv.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </li>
-                    <li>
-                      <Link
-                        className={`menu-item ${pathname === "/interior" ? "active" : ""}`}
-                        href="/interior"
+                    <li className={`has-child ${openDropdown === "interior" ? "submenu-open" : ""}`}>
+                      <a
+                        href="#"
+                        className={`menu-item menu-non-clickable ${pathname === "/interior" ? "active" : ""}`}
+                        aria-haspopup="true"
+                        aria-expanded={openDropdown === "interior"}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          if (typeof window !== "undefined" && window.matchMedia("(max-width: 992px)").matches) {
+                            toggleMobileDropdown("interior");
+                          }
+                        }}
                       >
                         Interior
-                      </Link>
+                      </a>
+                      <span
+                        className={`mobile-submenu-toggle ${openDropdown === "interior" ? "active" : ""}`}
+                        onClick={() => toggleMobileDropdown("interior")}
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Toggle Interior submenu"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            toggleMobileDropdown("interior");
+                          }
+                        }}
+                      />
                       <ul>
                         <li>
-                          <Link href="/interior#softair">Softair</Link>
-                        </li>
-                        <li>
-                          <Link href="/interior#about">About Us</Link>
-                        </li>
-                        <li>
-                          <Link href="/interior#team">Team</Link>
-                        </li>
-                        <li>
-                          <Link href="/interior#projects">Projects</Link>
-                        </li>
-                        <li>
-                          <Link href="/interior#3d-work">3D &amp; Work</Link>
+                          <Link href="/interior" onClick={closeMobileMenu}>
+                            Softair
+                          </Link>
                         </li>
                       </ul>
                     </li>
-                    <li>
+                    <li className={`has-child ${openDropdown === "pmc" ? "submenu-open" : ""}`}>
                       <Link
                         className={`menu-item ${pathname === "/pmc" ? "active" : ""}`}
                         href="/pmc"
+                        onClick={closeMobileMenu}
                       >
                         PMC
                       </Link>
+                      <span
+                        className={`mobile-submenu-toggle ${openDropdown === "pmc" ? "active" : ""}`}
+                        onClick={() => toggleMobileDropdown("pmc")}
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Toggle PMC submenu"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            toggleMobileDropdown("pmc");
+                          }
+                        }}
+                      />
                       <ul>
                         <li>
-                          <Link href="/pmc#overview">PMC Consultancy</Link>
-                        </li>
-                        <li>
-                          <Link href="/pmc#team">Team</Link>
-                        </li>
-                        <li>
-                          <Link href="/pmc#projects">Projects</Link>
-                        </li>
-                        <li>
-                          <Link href="/pmc#shots">Images &amp; Shots</Link>
+                          <Link href="/pmc" onClick={closeMobileMenu}>
+                            Project Management Consultancy - PMC
+                          </Link>
                         </li>
                       </ul>
                     </li>
@@ -114,6 +190,7 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
                       <Link
                         className={`menu-item ${pathname === "/contact" ? "active" : ""}`}
                         href="/contact"
+                        onClick={closeMobileMenu}
                       >
                         Contact Us
                       </Link>

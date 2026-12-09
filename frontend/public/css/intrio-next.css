@@ -25,3 +25,44 @@
 .intrio-form-control:focus {
   border-color: var(--primary-color);
 }
+
+/* Navbar dropdown & anchor scroll adjustments */
+section[id],
+.service-item[id] {
+  scroll-margin-top: 90px;
+}
+
+#mainmenu a.menu-non-clickable {
+  cursor: default;
+}
+
+@media (min-width: 993px) {
+  #mainmenu > li > span.mobile-submenu-toggle {
+    display: none;
+  }
+
+  #mainmenu li ul {
+    width: max-content;
+    min-width: 220px;
+    max-width: 340px;
+  }
+
+  #mainmenu li li a {
+    padding: 8px 16px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1199px) {
+  #mainmenu > li {
+    margin-right: 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  header.header-mobile #mainmenu li.submenu-open > ul {
+    height: auto;
+    overflow: visible;
+  }
+}

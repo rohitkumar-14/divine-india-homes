@@ -40,7 +40,7 @@ export default async function ServicesPage() {
 
             return (
               <div key={service._id}>
-                <div className="service-item hover relative">
+                <div id={service.slug || undefined} className="service-item hover relative">
                   <Link href={targetHref} className="abs d-block w-100 h-100 z-2" />
                   <div className="row g-4 gx-5 align-items-center">
                     {isEven ? (

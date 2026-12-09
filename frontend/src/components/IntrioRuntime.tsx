@@ -259,18 +259,15 @@ export default function IntrioRuntime() {
       });
 
       // 10. Mobile menu (#menu-btn)
-      let mobileOpen = false;
       $("#menu-btn").off("click.intrio").on("click.intrio", function (this: HTMLElement, e: Event) {
         e.preventDefault();
         const $header = $("header");
-        if (!mobileOpen) {
+        if (!$header.hasClass("menu-open")) {
           $header.addClass("menu-open").css("height", `${$(window).innerHeight()}px`);
           $(this).addClass("menu-open");
-          mobileOpen = true;
         } else {
           $header.removeClass("menu-open").css("height", "auto");
           $(this).removeClass("menu-open");
-          mobileOpen = false;
         }
       });
 
@@ -280,7 +277,6 @@ export default function IntrioRuntime() {
         } else {
           $("header").removeClass("header-mobile menu-open").css("height", "");
           $("#menu-btn").removeClass("menu-open");
-          mobileOpen = false;
         }
       };
       checkMobileHeader();

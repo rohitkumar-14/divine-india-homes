@@ -7,6 +7,7 @@ interface DriveImageInputProps {
   label: string;
   value: string;
   onChange: (val: string) => void;
+  recommendedSize?: string;
   placeholder?: string;
 }
 
@@ -14,21 +15,29 @@ export default function DriveImageInput({
   label,
   value,
   onChange,
+  recommendedSize,
   placeholder = "https://drive.google.com/file/d/FILE_ID/view?usp=sharing",
 }: DriveImageInputProps) {
   const driveId = extractDriveFileId(value);
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <label className="block text-xs uppercase tracking-[0.12em] text-[#341F16]/80 font-medium">
           {label}
         </label>
-        {driveId && (
-          <span className="text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300">
-            Google Drive ID: {driveId.slice(0, 12)}...
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {recommendedSize && (
+            <span className="text-[11px] px-2 py-0.5 bg-[#805231]/10 text-[#805231] border border-[#805231]/25 font-medium">
+              Size: {recommendedSize}
+            </span>
+          )}
+          {driveId && (
+            <span className="text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Google Drive ID: {driveId.slice(0, 12)}...
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex gap-3 items-start">
