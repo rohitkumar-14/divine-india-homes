@@ -95,8 +95,8 @@ Table of content:
     --subheader-title-font-size: 60px;
     --subheader-title-text-transform: none;
     /* header logo */
-    --logo-width: 130px;
-    --logo-footer-width: 150px;
+    --logo-width: 240px;
+    --logo-footer-width: 240px;
     /* misc */
     --border-default: solid 1px rgba(30, 30, 30, 1);
     --bg-default: #F0EBE5;
