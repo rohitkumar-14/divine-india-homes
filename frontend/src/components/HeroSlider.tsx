@@ -49,7 +49,7 @@ export default function HeroSlider({ siteContent }: HeroSliderProps) {
                     }
                     className="btn-main fx-slide"
                   >
-                    <span>{hero.ctaText || "Free Consultation"}</span>
+                    <span>{!hero.ctaText || hero.ctaText === "Free Consultation" ? "Get Consultation" : hero.ctaText}</span>
                   </Link>
                 </div>
               </div>
@@ -84,7 +84,7 @@ export default function HeroSlider({ siteContent }: HeroSliderProps) {
               return (
                 <div key={`${slide.imageUrl}-${idx}`} className="swiper-slide">
                   <div className="swiper-inner" data-bgimage={`url(${bgUrl})`}>
-                    <div className="sw-overlay op-5" />
+                    <div className="hero-light-overlay" />
                   </div>
                 </div>
               );

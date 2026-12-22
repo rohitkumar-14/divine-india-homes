@@ -16,7 +16,7 @@ const siteContentSchema = new mongoose.Schema(
       titleLine1: { type: String, default: 'Inspired Spaces' },
       titleLine2: { type: String, default: 'Elevated Living' },
       description: { type: String, default: '' },
-      ctaText: { type: String, default: 'Free Consultation' },
+      ctaText: { type: String, default: 'Get Consultation' },
       ctaHref: { type: String, default: '/consultation' },
       pillars: [{ type: String }],
       slides: [

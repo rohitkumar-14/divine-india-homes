@@ -1,3 +1,8 @@
+* {
+  --rounded-1: 8px;
+  --btn-rounded: 6px;
+}
+
 /* Minimal helper styles for modal previews & Drive images inside Intrio theme */
 .intrio-modal-overlay {
   position: fixed;
@@ -10,6 +15,44 @@
   padding: 20px;
 }
 
+/* Light overlay on home hero section */
+.hero-light-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(240, 235, 229, 0.14) 55%,
+    rgba(20, 14, 10, 0.28) 100%
+  );
+  pointer-events: none;
+}
+
+#section-intro h1,
+#section-intro p,
+#section-intro .d-flex > div {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle border radius for images and buttons */
+main img:not(.jarallax-img):not([src*="up-right-arrow"]):not([src*="signature"]):not([class*="logo"]),
+#extra-wrap img:not([src*="up-right-arrow"]):not(.w-150px) {
+  border-radius: 8px;
+}
+
+.hover .relative.overflow-hidden,
+.bg-light.rounded-1 {
+  border-radius: 8px !important;
+}
+
+a.btn-main,
+.btn-main,
+input[type="submit"].btn-main,
+input[type="button"].btn-main,
+button.btn-main {
+  border-radius: 6px !important;
+}
+
 .intrio-form-control {
   width: 100%;
   padding: 14px 16px;
@@ -17,7 +60,7 @@
   border: 1px solid rgba(52, 31, 22, 0.2);
   color: #341F16;
   font-size: 15px;
-  border-radius: 0;
+  border-radius: 6px;
   outline: none;
   transition: border-color 0.25s ease;
 }

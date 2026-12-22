@@ -174,11 +174,11 @@ export default function AdminDashboard() {
   if (!user || !siteContent) return null;
 
   return (
-    <div className="min-h-screen bg-[#F0EBE5] text-[#341F16] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F0EBE5] text-[#341F16] flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-full lg:w-68 bg-[#34241C] text-white shrink-0 flex flex-col justify-between">
-        <div>
-          <div className="p-6 border-b border-white/10">
+      <aside className="w-full lg:w-68 lg:h-screen bg-[#34241C] text-white shrink-0 flex flex-col justify-between">
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+          <div className="p-5 lg:p-6 border-b border-white/10 shrink-0">
             <div className="text-xs uppercase tracking-[0.18em] text-[#d4a373]">
               Divine India Homes
             </div>
@@ -186,7 +186,7 @@ export default function AdminDashboard() {
             <div className="text-xs text-white/60 mt-1 truncate">{user.email}</div>
           </div>
 
-          <nav className="p-3 space-y-1">
+          <nav className="p-3 space-y-1 overflow-y-auto flex-1">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.key;
@@ -195,7 +195,7 @@ export default function AdminDashboard() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`w-full flex items-center justify-between px-4 py-2.5 text-sm transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-4 py-2 text-sm rounded transition-colors cursor-pointer ${
                     active
                       ? "bg-[#805231] text-white font-medium"
                       : "text-white/75 hover:bg-white/5 hover:text-white"
@@ -206,7 +206,7 @@ export default function AdminDashboard() {
                     {tab.label}
                   </span>
                   {tab.key === "inquiries" && counts && counts.newInquiries > 0 && (
-                    <span className="px-2 py-0.5 text-[11px] bg-white text-[#341F16] font-semibold">
+                    <span className="px-2 py-0.5 text-[11px] bg-white text-[#341F16] font-semibold rounded">
                       {counts.newInquiries}
                     </span>
                   )}
@@ -216,11 +216,11 @@ export default function AdminDashboard() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-white/10 space-y-2">
+        <div className="p-4 border-t border-white/10 space-y-2 shrink-0 bg-[#34241C]">
           <Link
             href="/"
             target="_blank"
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase tracking-widest border border-white/25 hover:border-white text-white/90"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs uppercase tracking-widest border border-white/25 hover:border-white text-white/90 rounded"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             View Live Website
@@ -228,7 +228,7 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase tracking-widest bg-black/25 hover:bg-red-900/70 text-white/85 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs uppercase tracking-widest bg-black/25 hover:bg-red-900/70 text-white/85 rounded cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
@@ -237,7 +237,7 @@ export default function AdminDashboard() {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 p-5 md:p-8 lg:p-10 overflow-y-auto">
+      <div className="flex-1 min-w-0 p-5 md:p-8 lg:p-10 lg:h-screen overflow-y-auto">
         {toast && (
           <div
             className={`fixed bottom-5 right-5 z-50 px-5 py-3.5 shadow-xl border flex items-center gap-2.5 text-sm ${
@@ -569,6 +569,88 @@ function HomeBrandEditor({
           onChange={(v) => setForm({ ...form, about: { ...form.about, imageUrl: v } })}
           recommendedSize="1000 × 1000 px (1:1 square)"
         />
+        <div className="space-y-4 pt-2 border-t border-[#341F16]/10">
+          <div className="flex items-center justify-between">
+            <span className="text-xs uppercase tracking-wider font-semibold">
+              Counters / Stats ({form.about.stats.length})
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setForm({
+                  ...form,
+                  about: {
+                    ...form.about,
+                    stats: [...form.about.stats, { value: 0, suffix: "+", label: "" }],
+                  },
+                })
+              }
+              className="text-xs px-3 py-1 bg-[#34241C] text-white rounded cursor-pointer"
+            >
+              + Add Counter
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {form.about.stats.map((stat, i) => (
+              <div key={i} className="p-4 bg-white border border-[#341F16]/15 space-y-3 rounded">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-semibold uppercase text-[#805231]">
+                    Counter {i + 1}
+                  </span>
+                  {form.about.stats.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm({
+                          ...form,
+                          about: {
+                            ...form.about,
+                            stats: form.about.stats.filter((_, idx) => idx !== i),
+                          },
+                        })
+                      }
+                      className="text-xs text-red-700 cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field
+                    label="Value"
+                    type="number"
+                    value={String(stat.value)}
+                    onChange={(v) => {
+                      const next = [...form.about.stats];
+                      next[i] = { ...next[i], value: Number(v) || 0 };
+                      setForm({ ...form, about: { ...form.about, stats: next } });
+                    }}
+                  />
+                  <Field
+                    label="Suffix"
+                    value={stat.suffix}
+                    placeholder="+"
+                    onChange={(v) => {
+                      const next = [...form.about.stats];
+                      next[i] = { ...next[i], suffix: v };
+                      setForm({ ...form, about: { ...form.about, stats: next } });
+                    }}
+                  />
+                </div>
+                <Field
+                  label="Label"
+                  value={stat.label}
+                  placeholder="Turnkey Projects Delivered"
+                  onChange={(v) => {
+                    const next = [...form.about.stats];
+                    next[i] = { ...next[i], label: v };
+                    setForm({ ...form, about: { ...form.about, stats: next } });
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </SectionBox>
 
       {/* Softair & PMC Home Highlights */}
@@ -886,7 +968,7 @@ function ServicesManager({
   showToast: (t: "success" | "error", msg: string) => void;
 }) {
   const [title, setTitle] = useState("");
-  const [division, setDivision] = useState<"Interior" | "PMC" | "Softair">("Softair");
+  const [division, setDivision] = useState<"PMC" | "Softair">("Softair");
   const [shortDescription, setShortDescription] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [highlightsStr, setHighlightsStr] = useState("");
@@ -945,11 +1027,10 @@ function ServicesManager({
             </label>
             <select
               value={division}
-              onChange={(e) => setDivision(e.target.value as "Interior" | "PMC" | "Softair")}
+              onChange={(e) => setDivision(e.target.value as "PMC" | "Softair")}
               className="w-full bg-white border border-[#341F16]/20 px-3.5 py-2.5 text-sm"
             >
-              <option value="Softair">Softair</option>
-              <option value="Interior">Interior</option>
+              <option value="Softair">Softair (Interior)</option>
               <option value="PMC">PMC</option>
             </select>
           </div>
@@ -976,11 +1057,13 @@ function ServicesManager({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {items.map((item) => (
           <div key={item._id} className="bg-[#f7f5f3] border border-[#341F16]/15 p-4 flex gap-4">
-            <div className="w-24 h-20 bg-[#34241C] shrink-0 overflow-hidden">
+            <div className="w-24 h-20 bg-[#34241C] shrink-0 overflow-hidden rounded">
               <DriveImage src={item.imageUrl} alt={item.title} width={300} className="w-full h-full object-cover" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[11px] uppercase tracking-widest text-[#805231]">{item.division}</div>
+              <div className="text-[11px] uppercase tracking-widest text-[#805231]">
+                {item.division === "PMC" ? "PMC" : "Softair (Interior)"}
+              </div>
               <div className="font-medium truncate">{item.title}</div>
               <p className="text-xs text-[#341F16]/70 line-clamp-2 mt-1">{item.shortDescription}</p>
             </div>
@@ -1112,7 +1195,7 @@ function ProjectsManager({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {items.map((item) => (
           <div key={item._id} className="bg-[#f7f5f3] border border-[#341F16]/15 p-4 flex gap-4">
-            <div className="w-28 h-20 bg-[#34241C] shrink-0 overflow-hidden">
+            <div className="w-28 h-20 bg-[#34241C] shrink-0 overflow-hidden rounded">
               <DriveImage src={item.coverImageUrl} alt={item.title} width={400} className="w-full h-full object-cover" />
             </div>
             <div className="flex-1 min-w-0">
@@ -1229,7 +1312,7 @@ function GalleryManager({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {items.map((shot) => (
-          <div key={shot._id} className="bg-[#f7f5f3] border border-[#341F16]/15 overflow-hidden">
+          <div key={shot._id} className="bg-[#f7f5f3] border border-[#341F16]/15 overflow-hidden rounded">
             <div className="aspect-[4/3] bg-[#34241C] relative">
               <DriveImage src={shot.imageUrl} alt={shot.title} width={500} className="w-full h-full object-cover" />
               <span className="absolute top-2 left-2 intrio-blur-tag text-[10px] uppercase">
@@ -1349,7 +1432,7 @@ function TeamManager({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {items.map((m) => (
           <div key={m._id} className="bg-[#f7f5f3] border border-[#341F16]/15 p-4 flex gap-3 items-start">
-            <div className="w-16 h-16 bg-[#34241C] shrink-0 overflow-hidden">
+            <div className="w-16 h-16 bg-[#34241C] shrink-0 overflow-hidden rounded">
               <DriveImage src={m.imageUrl} alt={m.name} width={300} className="w-full h-full object-cover" />
             </div>
             <div className="flex-1 min-w-0">

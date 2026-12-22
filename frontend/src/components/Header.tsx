@@ -20,7 +20,10 @@ export default function Header({ siteContent, services, projects }: HeaderProps)
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const { brand, contact } = siteContent;
   const logoSrc = getPrimaryDriveImageUrl(brand.logoUrl, 360) || "/images/logo-white.webp";
-  const ctaText = siteContent.hero.ctaText || "Free Consultation";
+  const ctaText =
+    !siteContent.hero.ctaText || siteContent.hero.ctaText === "Free Consultation"
+      ? "Get Consultation"
+      : siteContent.hero.ctaText;
 
   const closeExtra = () => {
     if (typeof window !== "undefined") {

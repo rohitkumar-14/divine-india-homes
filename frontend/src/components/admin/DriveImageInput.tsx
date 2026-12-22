@@ -54,7 +54,7 @@ export default function DriveImageInput({
           </p>
         </div>
 
-        <div className="w-20 h-14 shrink-0 border border-[#341F16]/20 bg-[#34241C] overflow-hidden">
+        <div className="w-20 h-14 shrink-0 border border-[#341F16]/20 bg-[#34241C] overflow-hidden rounded">
           {value ? (
             <DriveImage
               src={value}

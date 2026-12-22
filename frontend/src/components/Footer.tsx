@@ -34,10 +34,7 @@ export default function Footer({ siteContent }: FooterProps) {
                       <Link href="/">Home</Link>
                     </li>
                     <li>
-                      <Link href="/services">Our Services</Link>
-                    </li>
-                    <li>
-                      <Link href="/interior">Interior (Softair)</Link>
+                      <Link href="/interior">Softair (Interior)</Link>
                     </li>
                     <li>
                       <Link href="/pmc">PMC Consultancy</Link>
@@ -54,19 +51,20 @@ export default function Footer({ siteContent }: FooterProps) {
                   <h2 className="hs-5">Divisions</h2>
                   <ul>
                     <li>
-                      <Link href="/interior#softair">Softair Design Studio</Link>
+                      <Link href="/interior">SoftAir Design Studio</Link>
                     </li>
                     <li>
-                      <Link href="/interior#3d-work">3D &amp; Executed Work</Link>
+                      <Link href="/pmc">PMC</Link>
                     </li>
                     <li>
-                      <Link href="/pmc#overview">PMC Governance</Link>
+                      <Link href="/services?service=residential-interior-design">
+                        Residential Interior Design
+                      </Link>
                     </li>
                     <li>
-                      <Link href="/pmc#shots">Images &amp; Shots</Link>
-                    </li>
-                    <li>
-                      <Link href="/admin/login">Admin Portal</Link>
+                      <Link href="/services?service=concept-development">
+                        Concept Development
+                      </Link>
                     </li>
                   </ul>
                 </div>

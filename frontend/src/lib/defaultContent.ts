@@ -16,7 +16,7 @@ export const DEFAULT_SITE_BUNDLE: SiteBundle = {
       titleLine2: "Elevated Living",
       description:
         "Divine India Homes unites Softair bespoke interiors and end-to-end Project Management Consultancy (PMC) to deliver spaces that feel inviting, functional, and built with timeless elegance.",
-      ctaText: "Free Consultation",
+      ctaText: "Get Consultation",
       ctaHref: "/consultation",
       pillars: [
         "Functional Space Planning",
