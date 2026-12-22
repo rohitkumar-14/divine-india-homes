@@ -15,15 +15,15 @@
   padding: 20px;
 }
 
-/* Light overlay on home hero section */
+/* Subtle dark overlay on home hero section */
 .hero-light-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(240, 235, 229, 0.14) 55%,
-    rgba(20, 14, 10, 0.28) 100%
+    rgba(20, 14, 10, 0.26) 0%,
+    rgba(20, 14, 10, 0.32) 55%,
+    rgba(20, 14, 10, 0.46) 100%
   );
   pointer-events: none;
 }
